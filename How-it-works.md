@@ -14,11 +14,11 @@ In this diagram, the blue arrows represent strong references that ensure atomic 
 
 ## Who Owns the Reference?
 
-In the previous picture, I assumed that references are managed only in Rust. However, the issue of how to handle references is actually more complex. We can categorize various smart pointer types used internally by `pyo3` for reference management into two groups.
+In the previous section, I assumed that references are managed only in Rust. However, the issue of how to handle references is actually more complex. We can categorize various smart pointer types used internally by `pyo3` for reference management into two groups.
 
-In this slide, I will discuss the smart pointer types used internally by pyo3 for reference management and how RefMutContainer extends them.
+In this slide, I will discuss the smart pointers used internally by `pyo3` for reference management and how `RefMutContainer` extends them.
 
-The diagram in this slide represents the relationship between the smart pointer types used by pyo3 for reference management, based on my understanding.
+The diagram in this section represents the relationship between the smart pointer types used by pyo3 for reference management, based on my understanding.
 
 `pyo3` provides both smart pointer types bound to the Global Interpreter Lock (GIL) for memory management and pointer types **independent of the GIL**.
 
@@ -30,6 +30,6 @@ Here, a **GIL-independent pointer** implies that the lifetime of this reference 
 
 The `pymethods` are designed to accept only reference types as arguments, allowing both `PyRef` types at the top and Py types at the bottom.
 
-Similarly, `rraft-py` implements bindings for both types of references for each reference type. Since I may not have accurate information about the internal workings of pyo3, I recommend referring to the pyo3 documentation and source code for more detailed information.
+Similarly, `rraft-py` implements bindings for both types of references for each reference type. Since I may not have accurate information about the internal workings of pyo3, I recommend referring to the pyo3 documentation and source code for more details.
 
 ![](https://github.com/lablup/rraft-py/assets/18283033/a3abe3c0-4327-4d4b-b4cb-9b7327129b6b)
