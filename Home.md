@@ -6,4 +6,4 @@ These documents have been created to provide detailed information about how it w
 
 ## Other materials
 
-- [PyCon 2023 KR material](https://docs.google.com/presentation/d/1-Fr7u0yRSkwBWXmLhxjmFzXdiwDvYDEF/edit?usp=sharing&ouid=111288008004693926974&rtpof=true&sd=true)
+- [PyCon 2023 KR ppt material](https://docs.google.com/presentation/d/1-Fr7u0yRSkwBWXmLhxjmFzXdiwDvYDEF/edit?usp=sharing&ouid=111288008004693926974&rtpof=true&sd=true)
