@@ -1,3 +1,0 @@
-Written in Korean.
-
-TBA
