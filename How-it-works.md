@@ -1,18 +1,14 @@
 ## Reference type implementation
 
-I will now explain how RefMutOwner and RefMutContainer types work, focusing on the events that occur when a few lines of example code are executed in Python. I will use the Config type as an example to illustrate this concept.
+This document explain how `RefMutOwner` and `RefMutContainer` types work, focusing on the events that occur when a few lines of example code are executed in Python. I will use the `Config` type as an example to illustrate this concept.
 
-In the Python code, an object of type Config is created, and three references are generated from that object.
+In the Python code, an object of type Config is created, and three references are generated from that object. The Config type is owned by the `Py_Config_Owner` type, and the reference types are owned by the `Py_Config_Ref` type.
 
-The Config type is owned by the Py_Config_Owner type, and the reference types are owned by the Py_Config_Ref type.
+The references to `Py_Config_Ref` are stored in a hash table, which is owned by `Py_Config_Owner`.
 
-The references to Py_Config_Ref are stored in a hash table, which is owned by Py_Config_Owner.
-
-The ownership of Config lies with Py_Config_Owner, and when cfg is dropped, it invalidates all references by traversing the hash table.
+The ownership of Config lies with `Py_Config_Owner`, and when cfg is dropped, it invalidates all references by traversing the hash table.
 
 In this diagram, the blue arrows represent strong references that ensure atomic access, while the red arrows represent weak cross-references that also guarantee atomic access.
-
-I hope this diagram provides a good understanding of the functioning of RefMutContainer.
 
 ![](https://github.com/lablup/rraft-py/assets/18283033/ea3c0915-bb6c-4135-bbcf-1136f378a31f)
 
