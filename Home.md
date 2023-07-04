@@ -1,3 +1,7 @@
-Welcome to the rraft-py wiki!
+# Overview
 
-These documents have been created to provide detailed information about the writing style, operation principles, and other aspects of rraft-py.
+Welcome to the `rraft-py` Wiki!
+
+These documents have been created to provide detailed information about how it works of `rraft-py` to for those who are interested.
+
+## Other materials
