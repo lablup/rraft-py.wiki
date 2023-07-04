@@ -22,9 +22,7 @@ The diagram in this slide represents the relationship between the smart pointer 
 
 `pyo3` provides both smart pointer types bound to the Global Interpreter Lock (GIL) for memory management and pointer types **independent of the GIL**.
 
-The smart pointer types bound to the GIL, which are located at the top, are PyRef and PyRefMut. They are wrappers around PyCell, which internally contains a Rust type compatible with Python FFI called `PyTypeObject`.
-
-As the name suggests, it provides internal mutability patterns similar to `RefCell`.
+The smart pointer types bound to the GIL, which are located at the top, are PyRef and PyRefMut. They are wrappers around PyCell, which internally contains a Rust type compatible with Python FFI called `PyTypeObject`. As the name suggests, it provides internal mutability patterns similar to `RefCell`.
 
 The pointer types **independent of the GIL** are represented by `Py` at the bottom. `Py<T>` may resemble `Arc`, but it is implemented in pyo3 using `GILPool` and operates by acquiring the GIL and creating data on the Python heap.
 
