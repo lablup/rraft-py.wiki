@@ -12,7 +12,7 @@ In this diagram, the blue arrows represent strong references that ensure atomic 
 
 ![](https://github.com/lablup/rraft-py/assets/18283033/ea3c0915-bb6c-4135-bbcf-1136f378a31f)
 
-## Who Owns the Reference?
+## The memory management model of `PyO3` and the relationship with `RefMutContainer`
 
 In the previous section, I assumed that references are managed only in Rust. However, the issue of how to handle references is actually more complex. We can categorize various smart pointer types used internally by `pyo3` for reference management into *two groups*.
 
@@ -32,4 +32,5 @@ The `pymethods` are designed to accept only reference types as arguments, allowi
 
 Similarly, `rraft-py` implements bindings for both types of references for each reference type. Since I'm not expert about the internal workings of pyo3, I recommend referring to the pyo3 documentation and source code for more details.
 
-![](https://github.com/lablup/rraft-py/assets/18283033/a3abe3c0-4327-4d4b-b4cb-9b7327129b6b)
+![](https://github.com/lablup/rraft-py/assets/18283033/a030b200-7e9a-4cad-a61b-2d59e7754071)
+
