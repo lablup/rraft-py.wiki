@@ -12,7 +12,7 @@ In this diagram, the blue arrows represent strong references that ensure atomic 
 
 ![](https://github.com/lablup/rraft-py/assets/18283033/ea3c0915-bb6c-4135-bbcf-1136f378a31f)
 
-## The memory management model of `PyO3` and the relationship with `RefMutContainer`
+## Memory management model of `PyO3` and `RefMutContainer`
 
 In the previous section, I assumed that references are managed only in Rust. However, the issue of how to handle references is actually more complex. We can categorize various smart pointer types used internally by `pyo3` for reference management into *two groups*.
 
