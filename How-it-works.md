@@ -1,3 +1,15 @@
+## Memory management
+
+This library works differently from other *Python* libraries to handle differences in memory management.
+
+In this library, General types have [*ownership*](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html) of their respective types. For example, instances created with the `Config` constructor have *ownership* of the `Config` object in *Rust*.
+
+In addition, there is a separate type named `Config_Ref`, which acts as a "Container Object" that holds a reference to the `Config` type.
+
+Most of the APIs in *rraft-py* handle both "General types" and "Container Object types," but some APIs require only types with ownership. You can find information about this in [rraft.pyi](https://github.com/lablup/rraft-py/blob/main/rraft.pyi).
+
+It is important to note that passing a reference pointing an invalid object in Python to *rraft-py*'s API can cause a **Segmentation fault** that is difficult to debug. Understanding Rust's ownership concept can help you avoid such problems.
+
 ## What is RefMutContainer?
 
 This section explain how `RefMutOwner` and `RefMutContainer` types work, focusing on the events that occur when a few lines of example code are executed in Python. I will use the `Config` type as an example to illustrate this concept.
@@ -10,7 +22,7 @@ The ownership of `Config` lies with `Py_Config_Owner`, and when `cfg` is dropped
 
 In this diagram, the blue arrows represent strong references that ensure atomic access, while the red arrows represent weak cross-references that also guarantee atomic access.
 
-![](https://github.com/lablup/rraft-py/assets/18283033/ea3c0915-bb6c-4135-bbcf-1136f378a31f)
+![](https://github.com/lablup/rraft-py/assets/18283033/7c831ea2-e1b5-4fd1-9cf8-dd14821f600b)
 
 ## Memory management model of `PyO3` and `RefMutContainer`
 
@@ -32,5 +44,5 @@ The `pymethods` are designed to accept only reference types as arguments, allowi
 
 Similarly, `rraft-py` implements bindings for both types of references for each reference type. Since I'm not expert about the internal workings of pyo3, I recommend referring to the pyo3 documentation and source code for more details.
 
-![](https://github.com/lablup/rraft-py/assets/18283033/a030b200-7e9a-4cad-a61b-2d59e7754071)
+![](https://github.com/lablup/rraft-py/assets/18283033/17de8ca2-8cae-4eff-89fe-171f9166e648)
 
