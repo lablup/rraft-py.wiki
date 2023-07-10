@@ -1,4 +1,4 @@
-## Memory management
+# Memory management
 
 This library works differently from other *Python* libraries to handle differences in memory management.
 
@@ -46,3 +46,18 @@ Similarly, `rraft-py` implements bindings for both types of references for each 
 
 ![](https://github.com/lablup/rraft-py/assets/18283033/17de8ca2-8cae-4eff-89fe-171f9166e648)
 
+# Handle PyStorage and Exception
+
+First, we write a Python type that implements the methods required by `Storage` Trait and name it `LMDBStorageCore` type. After creating the storage, we pass it as an argument when creating a `Raft` object.
+
+Next, let's assume that we obtain `logs` through the method called `get_logs` and then call a method named term on the logs.
+
+Internally, the term method calls a method named `first_index` at the `raft-rs` level, which is implemented in Python. If the first call to `first_index` returns `None`, it is a situation where an error should be thrown.
+
+In this case, we have written Python bindings for the `StoreError` and `Unavailable` error types and throw them accordingly.
+
+Then, in raft-rs, when catching this error, if it is either a `CompactionError` or an `Unavailable` error, it returns an error. In other types of errors, it panics and forcefully terminates the program.
+
+Therefore, if the Python bindings for these two errors are not written here, the `term` will always be called, and when an error occurs, it will panic as mentioned.
+
+If term is executed successfully, it returns a `u64` value converted to a Python's `int`. If not, as mentioned, the `StoreError` returned by `term` will be thrown back to the Python side, allowing Python users to receive and handle this error.
