@@ -8,7 +8,9 @@ In addition, there is a separate type named `ConfigRef`, which acts as a "Contai
 
 Most of the APIs in *rraft-py* handle both "General types" and "Container Object types," but some APIs require only types with ownership. You can find information about this in [rraft.pyi](https://github.com/lablup/rraft-py/blob/main/rraft.pyi).
 
-It is important to note that passing a reference pointing an invalid object in Python to *rraft-py*'s API can cause a **Segmentation fault** that is difficult to debug. Understanding Rust's ownership concept can help you avoid such problems.
+It is important to note that passing a reference pointing an invalid object in Python to *rraft-py*'s API can cause a **Segmentation fault** that is difficult to debug.
+
+Understanding Rust's ownership concept can help you avoid such problems.
 
 ## What is `RefMutContainer`?
 
