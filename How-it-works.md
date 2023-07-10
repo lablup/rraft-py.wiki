@@ -1,4 +1,4 @@
-# Memory management
+# Memory Management
 
 This library works differently from other *Python* libraries to handle differences in memory management.
 
@@ -10,7 +10,7 @@ Most of the APIs in *rraft-py* handle both "General types" and "Container Object
 
 It is important to note that passing a reference pointing an invalid object in Python to *rraft-py*'s API can cause a **Segmentation fault** that is difficult to debug. Understanding Rust's ownership concept can help you avoid such problems.
 
-## What is RefMutContainer?
+## What is `RefMutContainer`?
 
 This section explain how `RefMutOwner` and `RefMutContainer` types work, focusing on the events that occur when a few lines of example code are executed in Python. I will use the `Config` type as an example to illustrate this concept.
 
@@ -46,7 +46,7 @@ Similarly, `rraft-py` implements bindings for both types of references for each 
 
 ![](https://github.com/lablup/rraft-py/assets/18283033/17de8ca2-8cae-4eff-89fe-171f9166e648)
 
-# Handle PyStorage and Exception
+# How to handle `PyStorage` and Exception
 
 First, we write a Python type that implements the methods required by `Storage` Trait and name it `LMDBStorageCore` type. After creating the storage, we pass it as an argument when creating a `Raft` object.
 
@@ -63,6 +63,3 @@ Therefore, if the Python bindings for these two errors are not written here, the
 If `term` is executed successfully, it returns a `u64` value converted to a Python's `int`. If not, as mentioned, the `StoreError` returned by `term` will be thrown back to the Python side, allowing Python users to receive and handle this error.
 
 ![](https://github.com/lablup/rraft-py/assets/18283033/27421e65-af26-4fde-90d4-d4cf104eda98)
-
-
-
